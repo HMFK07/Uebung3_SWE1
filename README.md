@@ -1,4 +1,4 @@
-# SWE1 – Übungen 3 bis 5, WS 2026/27
+# SWE1 – Übungen 3 bis 6, WS 2026/27
 
 ## Wegweiser
 
@@ -6,8 +6,16 @@
 - **Git im Zweierteam:** Die [Anleitung zur Git-Teamarbeit](kurs/git-teamarbeit.md) zeigt, wie Sie bisherige Ergebnisse sichern und vor jeder Übung die Lehrvorlage übernehmen. Verwenden Sie Ihr bestehendes Team-Repository weiter.
 - **Übung 4:** [Aufgaben und aktualisierte KI-Grenzen](kurs/uebung-04.md): Klassendiagramm eigenständig erstellen und als `docs/04-klassendiagramm/klassendiagramm.png` committen. Mit [model-to-java](.agents/skills/model-to-java/SKILL.md) zunächst eine kleine lauffähige Java-Version nach `src/` übertragen, selbst testen und reviewen, danach gezielt vervollständigen. Zwei bis drei Klassen sind eine Empfehlung; auch alle Klassen im Bild sind möglich. Später kann auf eigenen Auftrag ein separates Ist-Diagramm aus dem geprüften Code entstehen.
 - **Übung 5:** [Klassendiagramm verfeinern, Komponentendiagramm erstellen und beide Modelle besprechen](#übung-5--einstieg).
+- **Übung 6:** [Aktivitätsdiagramm erstellen, Java weiterentwickeln und Soll und Ist vergleichen](#übung-6--einstieg). [Aufgaben](kurs/uebung-06.md) · [Abgabe](kurs/uebung-06.md#abgabe)
 
 `docs/` und `src/` enthalten Ihre Ergebnisse. Der Kurs pflegt Regeln, Skills, Übungshinweise und die portable IntelliJ-Konfiguration (`SWE1.iml`, `.idea/modules.xml`, `.run/Main.run.xml`). Die Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial, keine regelmäßig zu ersetzenden Vorlagen.
+
+## Übung 6 – Einstieg
+
+1. Übernehmen Sie die [Lehrvorlage](kurs/git-teamarbeit.md#vor-jeder-übung-vorlage-übernehmen-und-branch-anlegen) ins bestehende Team-Repository und legen Sie beispielsweise `uebung-06-team` an.
+2. Erstellen und prüfen Sie das Soll-Aktivitätsdiagramm eigenständig. Legen Sie es als `docs/06-aktivitaetsdiagramm/aktivitaet-soll.png` ab. Halten Sie den gewählten Ausschnitt und seine fachliche Referenz fest und committen Sie diesen Ausgangsstand.
+3. Starten Sie Ihre bisherige `Main.java`. Analysieren Sie den gewählten Ausschnitt mit [/implement-activity](kurs/uebung-06.md#mit-copilot-starten), entscheiden Sie im Team über die Änderungen und erteilen Sie einen konkreten Umsetzungsauftrag. Testen Sie den Erfolgs- und den Alternativ- oder Fehlerpfad selbst. Committen Sie Java-Code und `docs/06-aktivitaetsdiagramm/implementierungsprotokoll.md` getrennt vom Soll-Modell.
+4. Lassen Sie in einer neuen Copilot-Sitzung das Ist-Modell aus dem getesteten Code ableiten und [rendern Sie es mit PlantUML](kurs/uebung-06.md#plantuml-anzeigen-und-exportieren). Vergleichen Sie beide Modelle im Team und halten Sie mindestens drei Erkenntnisse fest. Sichern Sie Ist-Modell, Bild und Vergleich im dritten Stand, pushen Sie Ihre Commits und öffnen Sie den Team-PR.
 
 ## Übung 5 – Einstieg
 
