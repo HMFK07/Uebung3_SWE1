@@ -191,15 +191,9 @@ Persönliche Branches sind optional für Teams, die diesen Ablauf bereits sicher
 
 Sichern Sie beide eigenständig erstellten Diagramme gemeinsam in einem eigenen Commit und pushen Sie ihn auf den Team-Branch, bevor Sie das KI-Review starten. Die [Befehle für den Modellierungs-Commit](uebung-05.md#vor-dem-ki-review) nutzen beispielhaft `uebung-05-team`. Sichern Sie anschließend das Reviewdokument und gegebenenfalls eigenständige Modellrevisionen in einem weiteren Commit auf demselben Branch. Separate Review- und Revisions-Commits sind ebenfalls möglich. Pushen Sie die neuen Commits zu `origin`.
 
-### Übung 6 – Soll-Modell, Java-Erweiterung und Ist-Vergleich
+### Übung 6 – Java-Erweiterung und Ist-Vergleich
 
-Halten Sie auf dem gemeinsamen Übungsbranch (z. B. `uebung-06-team`) drei Stände nachvollziehbar fest. Verwenden Sie `git status`, merken Sie die Ergebnisdateien der jeweiligen Etappe gezielt mit `git add` vor und prüfen Sie `git diff --cached --stat` vor jedem Commit.
-
-1. **Modellierung** – Eigenes Soll-PNG und Notiz zum Umfang und Anwendungsfall. Die bisherige Java-Version ist Teil dieses Git-Stands.
-2. **Implementierung** – Beauftragte und selbst getestete Java-Änderungen unter `src/` und Implementierungsprotokoll.
-3. **Vergleich** – `aktivitaet-ist.puml`, das exportierte Bild und die Erkenntnisse aus dem Soll-Ist-Vergleich.
-
-Pushen Sie Ihre Commits zu `origin` und prüfen Sie beim Pull Request sowohl die [Abgabe](uebung-06.md#abgabe) als auch die getrennten Stände. Das Team führt die Git-Schritte selbst aus.
+Bewahren Sie das eigenständig erstellte Soll-Diagramm für den Vergleich auf. Die Ablage in Git ist freiwillig. Sichern Sie auf Ihrem Übungsbranch nach Aufgabe 2 den selbst getesteten Java-Code und das Implementierungsprotokoll. Ergänzen Sie nach Aufgabe 3 die PlantUML-Datei, das exportierte Bild und die Vergleichsergebnisse in einem weiteren Commit. Pushen Sie Ihre Commits zu `origin` und prüfen Sie die [Abgabe](uebung-06.md#abgabe) im Pull Request.
 
 ## Nach der Übung: Pull Request und Review
 
