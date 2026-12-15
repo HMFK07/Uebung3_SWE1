@@ -15,7 +15,7 @@
 
 ## Teamarbeit und Werkzeuge
 
-- **Git** – Richten Sie ab Übung 4 Ihr Team-Repository ein. Übernehmen Sie vor jeder Übung die Lehrvorlage und legen Sie einen gemeinsamen Übungsbranch an. Die Git-Anleitung ist in den Übungen verlinkt.
+- **Git** – Ab Übung 8 arbeiten Sie abwechselnd auf `main` Ihres Team-Repositorys. Wie Sie die Lehrvorlage übernehmen und Ihren Arbeitsstand übergeben, steht im [Git-Standardweg ab Übung 8](kurs/git-teamarbeit.md#ab-übung-8-gemeinsam-auf-main).
 - **Copilot** – Öffnen Sie den Repository-Ordner in Ihrer IDE. Starten Sie die in Übung 1 eingerichtete Copilot CLI mit `copilot` im integrierten Terminal. Die einzelnen Übungen erklären, welche Unterstützung und Quellen jeweils freigegeben sind.
 - **Java** – Übung 4 erklärt, wie Sie `Main.java` in IntelliJ oder im Terminal starten.
 

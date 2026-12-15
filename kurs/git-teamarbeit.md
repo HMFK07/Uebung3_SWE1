@@ -1,6 +1,51 @@
 # Git-Teamarbeit – von der Lehrvorlage zum Team-Repository
 
-Diese Anleitung führt von der einmaligen Einrichtung über die Arbeit zu zweit bis zur Übernahme späterer Kursaktualisierungen. Führen Sie Befehle im **normalen Terminal Ihrer IDE** (VS Code oder IntelliJ) im Repository-Ordner aus, nicht im Copilot-Dialog. Die Beispiele verwenden den Branch `main`.
+Führen Sie die Git-Befehle im **normalen Terminal Ihrer IDE** (VS Code oder IntelliJ) im Repository-Ordner aus. Commit und Push erledigen Sie als Team selbst.
+
+## Ab Übung 8 gemeinsam auf main
+
+Sie arbeiten beide direkt auf `main` Ihres eigenen Team-Repositorys. Sprechen Sie ab, wer gerade bearbeitet. Die andere Person wartet auf die Übergabe.
+
+### Lehrvorlage einmal übernehmen
+
+Eine Person übernimmt das Kursupdate. Beide prüfen zuvor in ihrem Team-Klon:
+
+```bash
+git status
+git remote -v
+```
+
+`origin` muss auf Ihr **Team-Repository** zeigen. Pushen Sie ausschließlich zu `origin`. Von `vorlage` (`HMFK07/Uebung3_SWE1`) holen Sie Kursupdates. Fehlt ein Remote oder ist die Adresse unklar, prüfen Sie zuerst den Abschnitt [Bestehendes Team-Repository](#bestehendes-team-repository).
+
+**Falls Arbeit aus Übung 7 noch auf einem Übungsbranch liegt.** Bewahren Sie den Branch und alle lokalen Änderungen auf. Prüfen Sie mit der Lehrperson, welche Commits auf `main` fehlen und wie sie übernommen werden können, etwa durch eine einmalige Zusammenführung des geprüften Übung-7-Branches. Prüfen Sie gemeinsam, ob Planung, Code und Prototyp vorliegen. Pushen Sie den geprüften Stand zu `origin` und übernehmen Sie danach das Kursupdate.
+
+Wenn Sie die gemeinsame IntelliJ-Konfiguration zum ersten Mal übernehmen, sichern Sie Ihre lokalen `.idea/`- und `.run/`-Einstellungen sowie eigene `.iml`-Dateien außerhalb des Repositorys.
+
+Die Person, die das Kursupdate übernimmt, beginnt mit einem sauberen Arbeitsbaum. `git status` meldet dann keine offenen Änderungen. Klären Sie vor dem Update auch lokale Commits, die noch nicht im Team-Repository sind. Führen Sie die Befehle einzeln aus und lesen Sie die Ausgabe.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git fetch vorlage
+git merge --no-edit vorlage/main
+git status
+```
+
+`fetch` holt das Kursupdate. Der folgende `merge` übernimmt es in Ihre lokale `main`. Prüfen Sie in der IDE, ob Ihre Ergebnisse und die neuen Kursdateien vorhanden sind. Führen Sie dann `git push origin main` aus. Die zweite Person holt den neuen Stand wie im nächsten Abschnitt.
+
+### Arbeitsstand holen und übergeben
+
+**Vor jeder Bearbeitung.** Warten Sie auf die Übergabe. Prüfen Sie mit `git status`, ob Ihr Arbeitsbaum sauber ist. Falls nötig, wechseln Sie mit `git switch main` auf `main`. Holen Sie dann den Teamstand mit `git pull --ff-only origin main`.
+
+**Nach Ihrer Prüfung.**
+
+1. Sehen Sie mit `git status --short` nach, welche Dateien geändert wurden.
+2. Merken Sie die gewünschten Dateien einzeln vor, zum Beispiel mit `git add docs/08-architektur/integration.md`. Prüfen Sie mit `git diff --cached`, was in den Commit kommt. Öffnen Sie Bilder zur Kontrolle in der IDE.
+3. Speichern Sie mit `git commit -m "Kurze Beschreibung"` und übertragen Sie den Commit mit `git push origin main`. Geben Sie der anderen Person nach erfolgreichem Push Bescheid.
+
+In Übung 8 sichern Sie so drei Stände in getrennten Commits. Speichern Sie zuerst Ihren eigenen Entwurf mit Schnittstellenvertrag und Testfällen, danach den selbst geprüften Java-Stand und zuletzt die im Browser geprüfte Anwendung. Für die Übergabe genügt der Push auf `main`. [Übungsblatt 8](uebung-08.md)
+
+**Bei Konflikten oder Fehlermeldungen anhalten.** Lassen Sie alle Dateien erhalten. Notieren Sie die Meldung und `git status` und holen Sie Hilfe bei der Lehrperson. Das gilt auch bei abgelehntem Pull oder Push. Verwenden Sie keinen Force-Push, keinen Reset und kein ungeprüftes Überschreiben.
 
 ## Begriffe und Ziele
 
@@ -111,6 +156,8 @@ Dieser Ablauf setzt voraus, dass die Team-Historie von der Lehrvorlage abstammt.
 
 ## Vor jeder Übung: Vorlage übernehmen und Branch anlegen
 
+Dieser Ablauf mit Übungsbranch gilt für die Übungen 4–7. Ab Übung 8 gilt der [gemeinsame Ablauf auf main](#ab-übung-8-gemeinsam-auf-main).
+
 Eine Person koordiniert das Update; die andere pausiert ihre Bearbeitung. Vorherige Übungsbranches sollen nach Review in `main` zusammengeführt sein.
 
 **Bei der ersten Übernahme der IntelliJ-Konfiguration in ein bereits eingerichtetes Teamprojekt:** Sichern Sie Ihre vorhandene lokale `.idea/`-Konfiguration, `.run/` und eigene `.iml`-Dateien außerhalb des Repositorys, bevor Sie aktualisieren. Git kann bisher ignorierte IDE-Dateien durch neu versionierte Vorlagendateien ersetzen. Eine funktionierende eigene Einrichtung soll erhalten bleiben; lassen Sie die Übernahme bei abweichenden Modulen technisch begleiten. Der Kurs liefert keine `Main.java` mit und ersetzt keinen Java-Code. Ihre lokale JDK-Auswahl in `.idea/misc.xml` wird nicht versioniert.
@@ -152,11 +199,11 @@ git fetch origin
 git switch --track origin/uebung-04-team
 ```
 
-Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, verwenden Sie `git switch uebung-04-team` und anschließend `git pull --ff-only origin uebung-04-team`. Für die Übungen 5 bis 8 ersetzen Sie in den Branch-Befehlen `uebung-04-team` durch `uebung-05-team`, `uebung-06-team`, `uebung-07-team` bzw. `uebung-08-team`. `-u` beziehungsweise `--track` verbindet den lokalen Übungsbranch mit dem Teamziel.
+Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, verwenden Sie `git switch uebung-04-team` und anschließend `git pull --ff-only origin uebung-04-team`. Für die Übungen 5 bis 7 ersetzen Sie in den Branch-Befehlen `uebung-04-team` durch `uebung-05-team`, `uebung-06-team` bzw. `uebung-07-team`. `-u` beziehungsweise `--track` verbindet den lokalen Übungsbranch mit dem Teamziel.
 
 ## Während der Übung: gemeinsamer Branch, abwechselnde Bearbeitung
 
-Bearbeiten Sie den gemeinsamen Übungsbranch abwechselnd und sprechen Sie die Übergabe ab. Vor der Übernahme holt die nächste Person bei sauberem Arbeitsbaum den aktuellen Stand:
+In den Übungen 4–7 bearbeiten Sie den gemeinsamen Übungsbranch abwechselnd und sprechen die Übergabe ab. Vor der Übernahme holt die nächste Person bei sauberem Arbeitsbaum den aktuellen Stand:
 
 ```bash
 git switch uebung-04-team
@@ -195,11 +242,9 @@ Sichern Sie beide eigenständig erstellten Diagramme gemeinsam in einem eigenen 
 
 Bewahren Sie das eigenständig erstellte Soll-Diagramm für den Vergleich auf. Die Ablage in Git ist freiwillig. Sichern Sie auf Ihrem Übungsbranch nach Aufgabe 2 den selbst getesteten Java-Code und das Implementierungsprotokoll. Ergänzen Sie nach Aufgabe 3 die PlantUML-Datei, das exportierte Bild und die Vergleichsergebnisse in einem weiteren Commit. Pushen Sie Ihre Commits zu `origin` und prüfen Sie die [Abgabe](uebung-06.md#abgabe) im Pull Request.
 
-### Übung 8 – Entwurf, Komponentenstand und Browserstand
-
-Sichern Sie auf `uebung-08-team` drei erkennbare Stände in getrennten Commits. Committen Sie zuerst Ihren eigenen Entwurf mit Schnittstellenvertrag und Testfällen. Sichern Sie nach Aufgabe 2 den selbst geprüften Komponentenstand mit den `Main.java`-Tests. Committen Sie nach Aufgabe 3 den integrierten und im Browser geprüften Stand. Pushen Sie die Commits zu `origin` und verlinken Sie im PR die drei Stände sowie die [Abgabe](uebung-08.md#abgabe). Das zweite Teammitglied startet `Main.java` und `ServerMain.java` selbst und prüft beide vereinbarten Fälle in Java und im Browser. Halten Sie das Ergebnis im PR fest.
-
 ## Nach der Übung: Pull Request und Review
+
+Dieser Ablauf gilt für die Übungen 4–7.
 
 1. Prüfen Sie auf GitHub im **Team-Repository**, dass alle Arbeit auf dem Übungsbranch liegt. Erstellen Sie einen Pull Request mit Ziel (`base`) `main` und Ihrem gemeinsamen Übungsbranch als Quelle (`compare`).
 2. Beschreiben Sie kurz den Ausschnitt und Ihre tatsächlichen Prüfungen. Fordern Sie das andere Teammitglied zum Review auf. Prüfen Sie gemeinsam die Änderungen und die Commit-Liste. Kontrollieren Sie anhand der Anleitung zur jeweiligen Übung, ob die Stände getrennt erkennbar bleiben.
