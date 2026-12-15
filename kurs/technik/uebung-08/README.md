@@ -4,12 +4,12 @@ Für den Standardweg genügen das vorhandene IntelliJ-Modul `SWE1` mit `src/`, e
 
 ## Übernehmen und anschließen
 
-1. Starten Sie Ihre bisherigen Tests in `Main.java`. Behalten Sie diese Klasse als Test-Einstieg.
+1. Starten Sie `Main.java`, um Ihren Java-Ablauf wie bisher in der Konsole anzusehen. Für den Server legen Sie eine eigene Startklasse an.
 2. Prüfen Sie vorhandene Dateien und Klassennamen. Kopieren Sie [`SWE1LocalHttpServer.java`](SWE1LocalHttpServer.java) gezielt nach `src/` in das gewählte Package, ohne eigene Dateien zu ersetzen. Wenn Ihr Team Packages verwendet, ergänzen Sie die passende `package`-Zeile und legen Sie die Datei im passenden Unterordner ab. Verwenden Sie bei Bedarf Imports. Für Klassen im Default-Package können beide Serverdateien direkt unter `src/` liegen.
 3. Erstellen Sie Ihre eigene `ServerMain.java`. Erzeugen Sie dort einmal die konkrete Implementierung Ihrer fachlichen Schnittstelle und halten Sie sie in einer Variable vom Interface-Typ. Registrieren Sie Ihre Handler mit `route` und rufen Sie dann `start()` auf. Ein Handler liest die vereinbarten Felder, ruft die Java-Operation über das Interface auf und übersetzt das Ergebnis in HTTP-Status und Antworttext. Soll Zustand zwischen Anfragen erhalten bleiben, verwenden die Handler dieselbe Instanz. Beim Serverstopp gehen Daten im Speicher verloren.
 4. Binden Sie nur die gewählte Interaktion in `prototype/` an. Rufen Sie die HTTP-API aus JavaScript über relative URLs wie `/api/echo` auf. JavaScript übergibt Eingaben und zeigt Ergebnisse an. Die fachlichen Regeln werden in Java ausgeführt.
 
-Für einen Techniktest können Sie die folgenden neutralen Routen in der `main`-Methode Ihrer `ServerMain` registrieren. Die Methode kann `throws IOException` oder `throws java.io.IOException` deklarieren. Für Ihren Ablauf ersetzen Sie die Beispielantworten durch Aufrufe Ihres Interfaces.
+Zum Ausprobieren können Sie die folgenden Routen in der `main`-Methode Ihrer `ServerMain` eintragen. Die Methode kann `throws IOException` oder `throws java.io.IOException` deklarieren. Für Ihren Ablauf ersetzen Sie die Beispielantworten durch Aufrufe Ihres Interfaces.
 
 ```java
 SWE1LocalHttpServer server = new SWE1LocalHttpServer();
@@ -27,7 +27,7 @@ server.start();
 
 ## Start und Stopp
 
-**IntelliJ.** Öffnen Sie den Repository-Ordner wie in [Übung 4](../../uebung-04.md#intellij-idea-standardweg). Wählen Sie unter **Project Structure → Project → SDK** das installierte JDK. Starten Sie `ServerMain.main()` über das grüne Dreieck. Prüfen Sie in **Run → Edit Configurations**, dass die neue Application-Konfiguration das Modul `SWE1` und als **Working directory** die Repository-Wurzel (`$PROJECT_DIR$`) verwendet. **SWE1 Main** bleibt die Konfiguration für die bisherigen Tests. Stoppen Sie den Server über das rote Quadrat im Run-Fenster.
+**IntelliJ.** Öffnen Sie den Repository-Ordner wie in [Übung 4](../../uebung-04.md#intellij-idea-standardweg). Wählen Sie unter **Project Structure → Project → SDK** das installierte JDK. Starten Sie `ServerMain.main()` über das grüne Dreieck. Prüfen Sie in **Run → Edit Configurations**, dass die neue Application-Konfiguration das Modul `SWE1` und als **Working directory** den obersten Ordner Ihres Team-Repositorys (`$PROJECT_DIR$`) verwendet. Mit **SWE1 Main** starten Sie weiterhin `Main.java`. Stoppen Sie den Server über das rote Quadrat im Run-Fenster.
 
 **Terminal unter macOS, Linux oder Git Bash.** Führen Sie die Befehle in der Repository-Wurzel aus. Die Kompilierung schließt vorhandene Packages unter `src/` ein.
 

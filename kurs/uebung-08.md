@@ -4,66 +4,64 @@ Software Engineering 1 · Wintersemester 2026/2027
 
 Prof. Dr. Sebastian Dünnebeil, Hochschule München
 
-Sie verbinden Ihren HTML-Klick-Prototypen aus Übung 7 mit Ihrem Java-Code aus Übung 6. Am Ende läuft ein kleiner Ausschnitt aus Ihrem Release `R1` im Browser.
+Sie verbinden Ihren HTML-Klick-Prototypen aus Übung 7 mit Ihrem Java-Code aus Übung 6. Am Ende können Sie einen kleinen Ablauf aus Ihrem geplanten Release `R1` im Browser benutzen.
 
 ## Vorbereitung
 
-1. Öffnen Sie Ihr bestehendes Team-Repository in IntelliJ. Eine Person übernimmt die Lehrvorlage, die zweite holt danach den Teamstand. Arbeiten Sie direkt auf `main`. [Git-Standardweg ab Übung 8](git-teamarbeit.md#ab-übung-8-gemeinsam-auf-main)
-2. Sprechen Sie ab, wer anfängt. Bei jeder Übergabe holt die nächste Person vor der Bearbeitung den Teamstand mit `git pull --ff-only origin main`. Committen und pushen Sie selbst im normalen IDE-Terminal. [Arbeitsstand holen und übergeben](git-teamarbeit.md#arbeitsstand-holen-und-übergeben)
-3. Starten Sie Ihre bisherige `Main.java` in IntelliJ und öffnen Sie `prototype/index.html` wie in Übung 7 im Browser. [Java-Start in IntelliJ](uebung-04.md#intellij-idea-standardweg)
+1. Öffnen Sie Ihr bestehendes Team-Repository in IntelliJ und arbeiten Sie auf `main`. Eine Person übernimmt die Lehrvorlage, die andere holt danach den gemeinsamen Stand. Sie können dafür die IntelliJ-Oberfläche oder das Terminal nutzen. [Git-Standardweg ab Übung 8](git-teamarbeit.md#ab-übung-8-gemeinsam-auf-main)
+2. Sprechen Sie ab, wer anfängt. Bei jedem Wechsel holt die nächste Person vor der Bearbeitung den aktuellen Stand vom Team-Repository. [Arbeitsstand holen und übergeben](git-teamarbeit.md#arbeitsstand-holen-und-übergeben)
+3. Öffnen Sie `prototype/index.html` im Browser. Starten Sie außerdem Ihre bisherige `Main.java` in IntelliJ, um den vorhandenen Java-Ablauf zu sehen. [Java-Start in IntelliJ](uebung-04.md#intellij-idea-standardweg)
 
 ## Aufgabe 1 – Komponenten und Schnittstellen entwerfen (ohne KI)
 
-Wählen Sie einen kleinen Ablauf aus `R1`, für den Sie schon möglichst viel Java-Code haben. Legen Sie `docs/08-architektur/integration.md` an. Notieren Sie dort den Ablauf, die zugehörigen Backlog-Items und die Akzeptanzkriterien aus Übung 7.
+1. **Einen Ablauf auswählen.** Suchen Sie in Ihrem Release-Plan aus Übung 7 einen kleinen Ablauf aus `R1`, der zu Ihrem vorhandenen Java-Code passt. Was macht eine Person im Browser und was soll daraufhin passieren? Notieren Sie den Ablauf, die zugehörigen Backlog-Items und Akzeptanzkriterien in einer neuen Datei `docs/08-architektur/integration.md`.
+2. **Die beteiligten Teile skizzieren.** Nehmen Sie Ihr Komponentendiagramm aus Übung 5 zur Hand. Zeichnen Sie für den gewählten Ablauf einen Kasten für die Browser-Oberfläche und je einen für die beteiligten Java-Komponenten. Schreiben Sie in jeden Kasten, wofür er zuständig ist. Ordnen Sie die vorhandenen Java-Klassen den passenden Kästen zu.
+3. **Die Verbindungen einzeichnen.** Verbinden Sie die Kästen, die zusammenarbeiten. Schreiben Sie an jede Verbindung, wer etwas anfragt und wer es anbietet. Begründen Sie mit einem Prinzip aus der Vorlesung, warum Sie zwei Aufgaben auf verschiedene Teile verteilt haben. Speichern Sie die Skizze unter `docs/08-architektur/`, zum Beispiel als `architekturskizze.png`.
+4. **Anfrage und Antwort für den Browser beschreiben.** Schreiben Sie in `integration.md`, welche Daten der Browser an den Server sendet und was der Server antwortet.
+5. **Die fachliche Methode beschreiben.** Ergänzen Sie in `integration.md` den Namen der Methode im Java-Interface, die Eingabewerte und den Rückgabewert. Halten Sie fest, wie die Methode einen Fehler meldet. Die Absprachen aus den beiden letzten Schritten bilden Ihren Schnittstellenvertrag.
 
-1. Skizzieren Sie die beteiligten Komponenten einschließlich des Frontends. Nutzen Sie Ihr Komponentendiagramm aus Übung 5. Ordnen Sie die vorhandenen Klassen zu, zeichnen Sie angebotene und benötigte Schnittstellen ein und beschreiben Sie die Aufgaben der Komponenten. Begründen Sie eine Komponentengrenze mit einem Prinzip aus der Vorlesung. Speichern Sie die Skizze unter `docs/08-architektur/`, zum Beispiel als `architekturskizze.png`.
-2. Halten Sie in `integration.md` den Schnittstellenvertrag fest. Welche Operation bietet das Java-Interface an? Welche Parameter nimmt sie an und was gibt sie bei Erfolg oder Fehler zurück? Welche Daten sendet der Browser und welche Antwort erwartet er?
-3. Schreiben Sie in dieselbe Datei zwei Testfälle, einen Hauptfall und einen Fehlerfall. Notieren Sie für beide die Ausgangslage, die Eingabe und das erwartete Ergebnis.
-
-**Commit 1 – Eigener Entwurf.** Prüfen Sie Ihre Skizze und `integration.md`. Committen Sie beide Dateien und pushen Sie zu `origin`. Erst nach Ihrem Entwurfs-Commit darf Copilot die benannten Dateien für den Codeauftrag verwenden.
+**Commit 1 – Eigener Entwurf.** Sichern Sie Ihre Skizze und `integration.md` in einem Commit und pushen Sie zu `origin`, also zu Ihrem Team-Repository. Erst nach diesem Commit darf Copilot Ihren Entwurf für den Codeauftrag verwenden. [Commit und Push](git-teamarbeit.md#arbeitsstand-holen-und-übergeben)
 
 ## Aufgabe 2 – Java-Komponenten weiterentwickeln (Copilot erlaubt)
 
-Nutzen Sie Ihre Klassen unter `src/`. Eine konkrete Klasse soll mindestens ein fachliches Java-`interface` implementieren. Rufen Sie die Operation in `Main.java` über eine Variable mit diesem Interface als Typ auf. Verwenden Sie ein vorhandenes Interface, wenn es passt. Eine fachliche Komponente genügt.
+Arbeiten Sie mit Ihren vorhandenen Klassen unter `src/`. Setzen Sie mindestens eine fachliche Schnittstelle als Java-`interface` um. Im Interface steht, welche Methode die Komponente anbietet. Eine konkrete Klasse führt die Methode aus. Rufen Sie die Methode in `Main.java` über eine Variable auf, deren Typ das Interface ist. Ein passendes vorhandenes Interface können Sie weiterverwenden.
 
 Starten Sie im IDE-Terminal `copilot`. Setzen Sie Ihre Angaben ein und wählen Sie die Dateien mit `@` und Tab aus.
 
 ```text
 Setze [R1-Item und Ablauf] nur in src/ um. Nutze den vorhandenen Code,
 [@Architekturskizze], @docs/08-architektur/integration.md und [@relevante Anforderungen].
-Implementiere und nutze unser Java-Interface. Ergänze beide Tests in Main.java über dieses Interface.
-Erhalte die bisherigen Tests und Fachregeln. Nutze die Standardbibliothek.
-Kompiliere und teste. Melde die tatsächlich ausgeführten Prüfungen.
+Implementiere unser Java-Interface und nutze es für einen Beispielaufruf in Main.java.
+Erhalte die bisherigen Aufrufe und Fachregeln. Nutze die Java-Standardbibliothek.
 ```
 
-Starten Sie `Main.java` selbst in IntelliJ. Vergleichen Sie die tatsächlichen Ausgaben beider Fälle mit Ihrem Testsoll und notieren Sie die Ergebnisse in `integration.md`. Korrigieren Sie Fehler und wiederholen Sie die betroffenen Tests.
+Starten Sie `Main.java` selbst in IntelliJ. Schauen Sie sich die Ausgabe in der Konsole an. Zeigen Sie einander im Code, wo die Methode aufgerufen wird und welche Klasse sie ausführt.
 
-**Commit 2 – Geprüfte Java-Implementierung.** Committen Sie die Änderungen unter `src/` und Ihre Testergebnisse. Pushen Sie zu `origin`.
+**Commit 2 – Java-Implementierung.** Committen Sie die Änderungen unter `src/` und pushen Sie zu `origin`.
 
 ## Aufgabe 3 – Frontend und Java verbinden (Copilot erlaubt)
 
-Übernehmen Sie `SWE1LocalHttpServer.java` gezielt nach `src/`. Ergänzen Sie dort `ServerMain.java`. Diese Klasse startet den Server und verbindet die HTTP-Anfragen des Browsers mit Ihrem getesteten Java-Interface. Passen Sie unter `prototype/` die gewählte Interaktion an. Die Fachlogik bleibt in Java. [Technische Anleitung mit Startschritten und Beispielen](technik/uebung-08/README.md)
+Kopieren Sie den bereitgestellten Serverbaustein `SWE1LocalHttpServer.java` nach `src/` und ergänzen Sie Ihre eigene `ServerMain.java`. Passen Sie den gewählten Klick in Ihrem Prototyp unter `prototype/` an. Bei diesem Klick schickt der Browser eine Anfrage an den Server. Anfrage und Antwort laufen über die HTTP-API. Im Server ruft Java die vereinbarte Methode über das Java-Interface auf. [Technische Anleitung mit Startschritten und Beispielen](technik/uebung-08/README.md)
 
 Wenn Sie Copilot verwenden, geben Sie ihm diesen abgegrenzten Auftrag.
 
 ```text
-Verbinde [Ablauf] im Frontend über die HTTP-API mit unserem Java-Interface [Name].
-Richte dafür ServerMain.java ein.
+Verbinde [Ablauf] im Browser über ServerMain.java mit unserem Java-Interface [Name].
 Nutze @docs/08-architektur/integration.md und @kurs/technik/uebung-08/README.md.
-Ändere nur src/ und prototype/. Zeige Erfolg und Fehler aus Java im Browser an.
-Erhalte Oberfläche, Fachregeln und Main.java-Tests. Melde Startweg und ausgeführte Tests.
+Ändere nur src/ und prototype/. Zeige die Serverantwort im Browser an.
+Erhalte Oberfläche, Fachregeln und die bisherigen Aufrufe in Main.java.
 ```
 
-1. Starten Sie `ServerMain.java` in IntelliJ mit der Repository-Wurzel als Arbeitsverzeichnis. [Server starten und stoppen](technik/uebung-08/README.md#start-und-stopp)
-2. Öffnen Sie [http://127.0.0.1:8080/](http://127.0.0.1:8080/) und prüfen Sie selbst dieselben zwei Fälle. Kontrollieren Sie, ob der Browser den Fehler wie vereinbart anzeigt. Verfolgen Sie einen Aufruf bis zur Java-Fachlogik und zurück, etwa im Netzwerk-Tab des Browsers und in der Java-Konsole.
-3. Ergänzen Sie Startweg und Browser-Testergebnisse in `integration.md`. Daten im Speicher genügen. Kennzeichnen Sie verbleibende Simulationen.
+1. Starten Sie `ServerMain.java` in IntelliJ. Das Arbeitsverzeichnis ist der oberste Ordner Ihres Team-Repositorys. [Server starten und stoppen](technik/uebung-08/README.md#start-und-stopp)
+2. Öffnen Sie [http://127.0.0.1:8080/](http://127.0.0.1:8080/) im Browser. Probieren Sie Ihren Ablauf aus und zeigen Sie sich gegenseitig, wo die Serverantwort in der Oberfläche erscheint.
+3. Ergänzen Sie in `integration.md`, wie Sie die Anwendung starten und welche Schritte der Prototyp weiterhin nur simuliert. Daten im Speicher genügen für diesen Ablauf.
 
 ## Abschluss – Architektur erklären und Ergebnisse sichern (ohne KI)
 
-Erklären Sie sich gegenseitig, welche Komponente wofür zuständig ist und wie sich HTTP-API und Java-Interface unterscheiden. Zeigen Sie im Client-Server-Aufbau, was im Browser und welche Schichten im selben Java-Prozess laufen. Besprechen Sie, wo Sie die Oberfläche oder eine Fachregel ändern würden und wie Ihre Anwendung vom Komponentenmodell abweicht.
+Verfolgen Sie gemeinsam einen Klick anhand Ihrer Skizze. Wo sendet der Browser die HTTP-Anfrage? Wo verwendet der Server das Java-Interface? Zeigen Sie, welche Teile im Browser und welche im selben Java-Prozess laufen. Besprechen Sie, wo Sie die Oberfläche oder eine fachliche Regel ändern würden und welche Entscheidungen aus Ihrer Skizze im Code sichtbar sind.
 
-Notieren Sie zwei begründete Erkenntnisse in `integration.md`. Prüfen Sie Ihren Ausschnitt anhand der Akzeptanzkriterien und Ihrer Definition of Done. Halten Sie offene Kriterien fest.
+Notieren Sie zwei begründete Erkenntnisse in `integration.md`. Halten Sie fest, welche vereinbarten Funktionen Ihr Ausschnitt bereits zeigt und welche noch offen sind.
 
-**Commit 3 – Geprüfte integrierte Anwendung.** Committen Sie den geprüften Stand aus `src/`, `prototype/` und die ergänzte `integration.md`. Pushen Sie zu `origin`. Das zweite Teammitglied holt den Stand, startet `Main.java` und `ServerMain.java` und prüft die beiden Fälle in Java und im Browser selbst.
+**Commit 3 – Integrierte Anwendung.** Committen Sie `src/`, `prototype/` und die ergänzte `integration.md`. Pushen Sie zu `origin`. Das zweite Teammitglied holt den Stand, startet den Server und probiert den Ablauf selbst im Browser aus.
 
-Entwurf, Testsoll und Bewertung liegen bei Ihnen. Technische Hilfe bei Start- und Programmfehlern ist erlaubt. Das Soll-Aktivitätsdiagramm aus Übung 6 bleibt außerhalb des KI-Kontexts.
+Entwurf und fachliche Entscheidungen liegen bei Ihnen. Technische Hilfe bei Start- und Programmfehlern ist erlaubt. Das Soll-Aktivitätsdiagramm aus Übung 6 bleibt außerhalb des KI-Kontexts.
