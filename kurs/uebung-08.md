@@ -6,7 +6,7 @@ Prof. Dr. Sebastian Dünnebeil, Hochschule München
 
 Sie entwickeln Ihren HTML-Klick-Prototypen aus Übung 7 zu einer integrierten Anwendung weiter. Dazu verwenden Sie die vorhandene Java-Fachlogik aus Übung 6 und das Komponentendiagramm aus Übung 5. Ziel ist ein kleiner, tatsächlich ausführbarer Ablauf aus Ihrem geplanten Release R1. Sie müssen nicht die gesamte modellierte Architektur implementieren.
 
-Übernehmen Sie die Lehrvorlage gemäß der [Git-Anleitung](git-teamarbeit.md) in Ihr bestehendes Team-Repository. Prüfen Sie, ob Ihre bisherige Java-Anwendung und Ihr Klick-Prototyp laufen.
+Übernehmen Sie die Lehrvorlage gemäß der [Git-Anleitung](git-teamarbeit.md#vor-jeder-übung-vorlage-übernehmen-und-branch-anlegen) in Ihr bestehendes Team-Repository und arbeiten Sie auf `uebung-08-team`. Starten Sie [`Main.java`](uebung-04.md#intellij-idea-standardweg) und öffnen Sie Ihren bisherigen Klick-Prototypen im Browser.
 
 ## Aufgabe 1 – Komponenten und Schnittstellen entwerfen (ohne KI)
 
@@ -16,11 +16,11 @@ Wählen Sie gemeinsam einen kleinen, durchgängigen Ablauf aus R1, möglichst pa
 2. Zeichnen Sie die bereitgestellten und benötigten Schnittstellen ein. Definieren Sie für mindestens eine fachliche Schnittstelle die Operation(en), Parameter, Rückgabewerte und das Verhalten bei Fehlern. Legen Sie außerdem fest, welche Daten das Frontend an das Backend übergibt und welche Antwort es erhält.
 3. Legen Sie für einen Hauptablauf und einen Alternativ- oder Fehlerfall die Ausgangslage, Eingaben und erwarteten Ergebnisse fest.
 
-Begründen Sie eine Komponentengrenze anhand der Entwurfsprinzipien aus der Vorlesung (z. B. Kohäsion, lose Kopplung oder Trennung der Belange). Sichern Sie Ihre Skizze und Testfälle vor der KI-Implementierung in einem eigenen Commit. Bewahren Sie das ursprüngliche Modell aus Übung 5 auf.
+Begründen Sie eine Komponentengrenze anhand der Entwurfsprinzipien aus der Vorlesung (z. B. Kohäsion, lose Kopplung oder Trennung der Belange). Sichern Sie Ihre Skizze, den Schnittstellenvertrag und die Testfälle vor der KI-Implementierung in einem eigenen Commit. Bewahren Sie das ursprüngliche Modell aus Übung 5 auf.
 
 ## Aufgabe 2 – Komponenten implementieren und testen (mit KI)
 
-Verwenden Sie Ihre vorhandenen Java-Klassen und bilden Sie daraus eine oder mehrere fachliche Komponenten. Mindestens eine fachliche Schnittstelle soll durch ein Java-`interface` mit einer konkreten Implementierung realisiert und von einem Aufrufer genutzt werden. Verwenden Sie vorhandene Interfaces, sofern sie passen. Vermeiden Sie zusätzliche Komponenten oder Abstraktionen ohne erkennbaren Nutzen.
+Verwenden Sie Ihre vorhandenen Java-Klassen und bilden Sie daraus eine oder mehrere fachliche Komponenten. Mindestens eine fachliche Schnittstelle soll durch ein Java-`interface` mit einer konkreten Implementierung realisiert und von einem Aufrufer genutzt werden. Verwenden Sie vorhandene Interfaces, sofern sie passen. Vermeiden Sie zusätzliche Komponenten oder Abstraktionen ohne erkennbaren Nutzen. Eine weitere Komponente und ein Test-Double sind optional.
 
 Starten Sie Copilot im IDE-Terminal (`copilot`). Ersetzen Sie die Platzhalter durch Ihre Angaben und wählen Sie die relevanten Dateien mit `@` und Tab aus.
 
@@ -35,15 +35,15 @@ Starten Sie `Main.java` selbst. Prüfen Sie beide Fälle anhand Ihrer Erwartunge
 
 ## Aufgabe 3 – Frontend und Komponenten integrieren (mit KI)
 
-Verbinden Sie die ausgewählte Interaktion Ihres HTML-Klick-Prototypen mit den getesteten Komponenten. Verwenden Sie die im Kurs bereitgestellte lokale Java-HTTP-Integrationshilfe. Der Browser kommuniziert über eine HTTP-API mit dem Java-Backend. Die HTTP-Anbindung ruft die fachliche Java-Schnittstelle auf; die fachlichen Regeln verbleiben in Java.
+Verbinden Sie die ausgewählte Interaktion Ihres HTML-Klick-Prototypen mit den getesteten Komponenten. Verwenden Sie die [lokale Java-HTTP-Integrationshilfe](technik/uebung-08/README.md). Übernehmen Sie den Serverbaustein gezielt nach `src/` und ergänzen Sie Ihre eigene `ServerMain.java`. Der Browser kommuniziert über eine HTTP-API mit dem Java-Backend. Die HTTP-Anbindung ruft die fachliche Java-Schnittstelle auf; die fachlichen Regeln verbleiben in Java.
 
 ```text
-Verbinde unseren Ablauf [Ablauf] in prototype/ über die HTTP-API mit unserer getesteten Java-Schnittstelle [Name]. Nutze [@Schnittstellenvertrag] und die bereitgestellte Integrationshilfe [@Pfad].
+Verbinde unseren Ablauf [Ablauf] in prototype/ über die HTTP-API mit unserer getesteten Java-Schnittstelle [Name]. Nutze [@Schnittstellenvertrag], @kurs/technik/uebung-08/README.md und @kurs/technik/uebung-08/SWE1LocalHttpServer.java.
 Ersetze nur die entsprechenden simulierten Interaktionen durch echte Aufrufe. Zeige die tatsächlichen Ergebnisse und Fehler im Frontend an. Erhalte Oberfläche, fachliche Schnittstellen und Main.java-Tests. Keine neuen Features oder Abhängigkeiten.
 Ändere nur src/ und prototype/. Kompiliere, prüfe die Schnittstelle und nenne den Startweg sowie tatsächlich ausgeführte Tests.
 ```
 
-Starten Sie `ServerMain.java` gemäß der technischen Anleitung und öffnen Sie die dort angegebene lokale Browseradresse (nicht per Doppelklick auf die HTML-Datei). Prüfen Sie selbst beide Testfälle über den Browser. Verfolgen Sie einen tatsächlichen Aufruf vom Frontend über die HTTP-API zur Java-Fachlogik und zurück, z. B. mit dem Netzwerk-Tab des Browsers und einer Konsolenausgabe in Java.
+Starten Sie `ServerMain.java` gemäß der [technischen Anleitung](technik/uebung-08/README.md#start-und-stopp) aus dem Repository-Wurzelverzeichnis und öffnen Sie [http://127.0.0.1:8080/](http://127.0.0.1:8080/) (nicht per Doppelklick auf die HTML-Datei). Prüfen Sie selbst beide Testfälle über den Browser. Verfolgen Sie einen tatsächlichen Aufruf vom Frontend über die HTTP-API zur Java-Fachlogik und zurück, z. B. mit dem Netzwerk-Tab des Browsers und einer Konsolenausgabe in Java.
 
 Daten im Speicher genügen für diesen Prototyp. Kennzeichnen Sie verbleibende Simulationen und noch nicht erfüllte Akzeptanzkriterien. Ein Serverfehler darf im Frontend nicht als fachlicher Erfolg erscheinen.
 
@@ -59,4 +59,4 @@ Halten Sie zwei Erkenntnisse mit Begründung fest. Technische Hilfe bei Start- u
 
 ## Abgabe
 
-Sichern Sie den lauffähigen Code unter `src/` und `prototype/`. Unter `docs/08-architektur/` genügen Ihre Architekturskizze (z. B. `architekturskizze.png`) und eine kurze `integration.md` mit R1-Bezug, Schnittstellenvertrag, Startweg, den beiden Soll-/Ist-Tests (Java und Browser), zwei Erkenntnissen sowie offenen Kriterien. Verwenden Sie den üblichen Pull-Request- und Team-Review-Ablauf. Ein integrierter Ausschnitt ist noch kein abgeschlossenes R1: Prüfen Sie den Stand anhand Ihrer Akzeptanzkriterien und Definition of Done.
+Sichern Sie den lauffähigen Code unter `src/` und `prototype/`. Unter `docs/08-architektur/` genügen Ihre Architekturskizze (z. B. `architekturskizze.png`) und eine kurze `integration.md` mit R1-Bezug, Schnittstellenvertrag, Startweg, den beiden Soll-/Ist-Tests (Java und Browser), zwei Erkenntnissen sowie offenen Kriterien. Verwenden Sie den [Pull-Request- und Team-Review-Ablauf](git-teamarbeit.md#übung-8--entwurf-komponentenstand-und-browserstand). Ein integrierter Ausschnitt ist noch kein abgeschlossenes R1: Prüfen Sie den Stand anhand Ihrer Akzeptanzkriterien und Definition of Done.

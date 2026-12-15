@@ -152,7 +152,7 @@ git fetch origin
 git switch --track origin/uebung-04-team
 ```
 
-Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, verwenden Sie `git switch uebung-04-team` und anschließend `git pull --ff-only origin uebung-04-team`. Für die Übungen 5 bis 7 ersetzen Sie in den Branch-Befehlen `uebung-04-team` durch `uebung-05-team`, `uebung-06-team` bzw. `uebung-07-team`. `-u` beziehungsweise `--track` verbindet den lokalen Übungsbranch mit dem Teamziel.
+Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, verwenden Sie `git switch uebung-04-team` und anschließend `git pull --ff-only origin uebung-04-team`. Für die Übungen 5 bis 8 ersetzen Sie in den Branch-Befehlen `uebung-04-team` durch `uebung-05-team`, `uebung-06-team`, `uebung-07-team` bzw. `uebung-08-team`. `-u` beziehungsweise `--track` verbindet den lokalen Übungsbranch mit dem Teamziel.
 
 ## Während der Übung: gemeinsamer Branch, abwechselnde Bearbeitung
 
@@ -194,6 +194,10 @@ Sichern Sie beide eigenständig erstellten Diagramme gemeinsam in einem eigenen 
 ### Übung 6 – Java-Erweiterung und Ist-Vergleich
 
 Bewahren Sie das eigenständig erstellte Soll-Diagramm für den Vergleich auf. Die Ablage in Git ist freiwillig. Sichern Sie auf Ihrem Übungsbranch nach Aufgabe 2 den selbst getesteten Java-Code und das Implementierungsprotokoll. Ergänzen Sie nach Aufgabe 3 die PlantUML-Datei, das exportierte Bild und die Vergleichsergebnisse in einem weiteren Commit. Pushen Sie Ihre Commits zu `origin` und prüfen Sie die [Abgabe](uebung-06.md#abgabe) im Pull Request.
+
+### Übung 8 – Entwurf, Komponentenstand und Browserstand
+
+Sichern Sie auf `uebung-08-team` drei erkennbare Stände in getrennten Commits. Committen Sie zuerst Ihren eigenen Entwurf mit Schnittstellenvertrag und Testfällen. Sichern Sie nach Aufgabe 2 den selbst geprüften Komponentenstand mit den `Main.java`-Tests. Committen Sie nach Aufgabe 3 den integrierten und im Browser geprüften Stand. Pushen Sie die Commits zu `origin` und verlinken Sie im PR die drei Stände sowie die [Abgabe](uebung-08.md#abgabe). Das zweite Teammitglied startet `Main.java` und `ServerMain.java` selbst und prüft beide vereinbarten Fälle in Java und im Browser. Halten Sie das Ergebnis im PR fest.
 
 ## Nach der Übung: Pull Request und Review
 

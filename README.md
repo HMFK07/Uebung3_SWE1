@@ -1,16 +1,17 @@
-# SWE1 – Übungen 3 bis 7, WS 2026/27
+# SWE1 – Übungen 3 bis 8, WS 2026/27
 
 ## Übungen
 
 Öffnen Sie die Seite Ihrer Übung für Aufgaben, KI-Freigaben und Durchführung.
 
-| Übung | Thema |
-| --- | --- |
-| [Übung 7](kurs/uebung-07.md) | Agile Planung und HTML-Klick-Prototyp |
+| Übung                        | Thema                                           |
+| ---------------------------- | ----------------------------------------------- |
+| [Übung 8](kurs/uebung-08.md) | Softwarearchitektur und Schnittstellen          |
+| [Übung 7](kurs/uebung-07.md) | Agile Planung und HTML-Klick-Prototyp           |
 | [Übung 6](kurs/uebung-06.md) | Aktivitätsdiagramm, Java und Soll-Ist-Vergleich |
 | [Übung 5](kurs/uebung-05.md) | Klassen- und Komponentendiagramm, Modell-Review |
-| [Übung 4](kurs/uebung-04.md) | Klassendiagramm und Java |
-| [Übung 3](kurs/uebung-03.md) | Anforderungen, Objekt- und Zustandsdiagramm |
+| [Übung 4](kurs/uebung-04.md) | Klassendiagramm und Java                        |
+| [Übung 3](kurs/uebung-03.md) | Anforderungen, Objekt- und Zustandsdiagramm     |
 
 ## Teamarbeit und Werkzeuge
 
