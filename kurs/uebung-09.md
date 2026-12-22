@@ -35,7 +35,7 @@ Stellen Sie Ihr erstes Release fertig, fassen Sie die Ergebnisse des Semesters z
 
 Copilot ist für die Umsetzung unter `src/` und `prototype/` erlaubt. Die Auswahl der Funktionen, Anforderungen, Akzeptanzkriterien und ihre fachliche Prüfung liegen beim Team. Das Soll-Aktivitätsdiagramm aus Übung 6 bleibt außerhalb des KI-Kontexts.
 
-## Aufgabe 2 – Fassen Sie Ihre Ergebnisse zusammen (ohne KI)
+## Aufgabe 2 – Fassen Sie Ihre Ergebnisse zusammen
 
 Erstellen Sie ein gemeinsames Abschlussdokument zu den Übungen 1 bis 9. Gehen Sie von Ihrer Software aus und erläutern Sie, wie diese entstanden ist:
 
